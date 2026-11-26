@@ -458,10 +458,16 @@ class GymProvider extends ChangeNotifier {
         final f = filter.toLowerCase();
         tempList = tempList.where((g) {
           if (f.contains('24 hour') &&
-              g.hours.toLowerCase().contains('24 hour')) return true;
-          if (f.contains('budget') && g.monthlyPrice == '₱') return true;
+              g.hours.toLowerCase().contains('24 hour')) {
+            return true;
+          }
+          if (f.contains('budget') && g.monthlyPrice == '₱') {
+            return true;
+          }
           if (f.contains('premium') &&
-              (g.monthlyPrice == '₱₱₱' || g.monthlyPrice == '₱₱')) return true;
+              (g.monthlyPrice == '₱₱₱' || g.monthlyPrice == '₱₱')) {
+            return true;
+          }
           return g.facilities.any((fac) => fac.toLowerCase().contains(f)) ||
               g.description.toLowerCase().contains(f);
         }).toList();

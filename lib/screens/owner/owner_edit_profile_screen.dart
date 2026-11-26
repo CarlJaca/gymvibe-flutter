@@ -199,26 +199,35 @@ class _OwnerEditProfileScreenState extends State<OwnerEditProfileScreen> {
     final gym = provider.ownerGym;
 
     final schedule = <String, String>{};
-    if (_monCtrl.text.trim().isNotEmpty)
+    if (_monCtrl.text.trim().isNotEmpty) {
       schedule['Monday'] = _monCtrl.text.trim();
-    if (_tueCtrl.text.trim().isNotEmpty)
+    }
+    if (_tueCtrl.text.trim().isNotEmpty) {
       schedule['Tuesday'] = _tueCtrl.text.trim();
-    if (_wedCtrl.text.trim().isNotEmpty)
+    }
+    if (_wedCtrl.text.trim().isNotEmpty) {
       schedule['Wednesday'] = _wedCtrl.text.trim();
-    if (_thuCtrl.text.trim().isNotEmpty)
+    }
+    if (_thuCtrl.text.trim().isNotEmpty) {
       schedule['Thursday'] = _thuCtrl.text.trim();
-    if (_friCtrl.text.trim().isNotEmpty)
+    }
+    if (_friCtrl.text.trim().isNotEmpty) {
       schedule['Friday'] = _friCtrl.text.trim();
-    if (_satCtrl.text.trim().isNotEmpty)
+    }
+    if (_satCtrl.text.trim().isNotEmpty) {
       schedule['Saturday'] = _satCtrl.text.trim();
-    if (_sunCtrl.text.trim().isNotEmpty)
+    }
+    if (_sunCtrl.text.trim().isNotEmpty) {
       schedule['Sunday'] = _sunCtrl.text.trim();
+    }
 
     final socials = <String, String>{};
-    if (_facebookCtrl.text.trim().isNotEmpty)
+    if (_facebookCtrl.text.trim().isNotEmpty) {
       socials['Facebook'] = _facebookCtrl.text.trim();
-    if (_emailCtrl.text.trim().isNotEmpty)
+    }
+    if (_emailCtrl.text.trim().isNotEmpty) {
       socials['Email'] = _emailCtrl.text.trim();
+    }
 
     final updatedGym = gym.copyWith(
       name: _nameCtrl.text.trim(),

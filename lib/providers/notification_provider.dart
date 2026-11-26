@@ -174,8 +174,9 @@ class NotificationProvider extends ChangeNotifier {
   }
 
   Future<void> markCustomerAsRead(int index) async {
-    if (_userId == null || index < 0 || index >= _customerNotifications.length)
+    if (_userId == null || index < 0 || index >= _customerNotifications.length) {
       return;
+    }
 
     final id = _customerNotifications[index].id;
     try {
@@ -191,8 +192,9 @@ class NotificationProvider extends ChangeNotifier {
   }
 
   Future<void> markOwnerAsRead(int index) async {
-    if (_userId == null || index < 0 || index >= _ownerNotifications.length)
+    if (_userId == null || index < 0 || index >= _ownerNotifications.length) {
       return;
+    }
 
     final id = _ownerNotifications[index].id;
     try {

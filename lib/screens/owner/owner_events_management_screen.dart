@@ -53,10 +53,13 @@ class _OwnerEventsManagementScreenState
             if (e['gymId'] != ownerGymId) return false;
             if (_selectedCategory != 'All' &&
                 e['category']?.toString().toLowerCase() !=
-                    _selectedCategory.toLowerCase()) return false;
-            if (_searchQuery.isNotEmpty &&
-                !e['title'].toString().toLowerCase().contains(_searchQuery))
+                    _selectedCategory.toLowerCase()) {
               return false;
+            }
+            if (_searchQuery.isNotEmpty &&
+                !e['title'].toString().toLowerCase().contains(_searchQuery)) {
+              return false;
+            }
             return true;
           }
 

@@ -39,8 +39,9 @@ class _OwnerRegisterScreenState extends State<OwnerRegisterScreen> {
     final pass = _passCtrl.text.trim();
     final confirmPass = _confirmPassCtrl.text.trim();
 
-    if (gymName.isEmpty || ownerName.isEmpty || email.isEmpty || pass.isEmpty)
+    if (gymName.isEmpty || ownerName.isEmpty || email.isEmpty || pass.isEmpty) {
       return;
+    }
 
     if (pass != confirmPass) {
       if (!mounted) return;

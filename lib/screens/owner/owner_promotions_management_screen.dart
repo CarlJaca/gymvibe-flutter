@@ -184,12 +184,16 @@ class _OwnerPromotionsManagementScreenState
                     if (p['gymId'] != ownerGymId) return false;
                     if (_selectedType != 'All' &&
                         p['type']?.toString().toLowerCase() !=
-                            _selectedType.toLowerCase()) return false;
+                            _selectedType.toLowerCase()) {
+                      return false;
+                    }
                     if (_searchQuery.isNotEmpty &&
                         !p['title']
                             .toString()
                             .toLowerCase()
-                            .contains(_searchQuery)) return false;
+                            .contains(_searchQuery)) {
+                      return false;
+                    }
                     return true;
                   }
 
@@ -227,9 +231,10 @@ class _OwnerPromotionsManagementScreenState
 
   Widget _buildList(
       List<Map<String, dynamic>> promos, PromotionsProvider promoProv) {
-    if (promos.isEmpty)
+    if (promos.isEmpty) {
       return _buildEmptyState(
           'No promotions here', 'Create a new promotion to get started.');
+    }
     return ListView.builder(
       padding: const EdgeInsets.only(
           left: AppPadding.md, right: AppPadding.md, top: 4, bottom: 80),

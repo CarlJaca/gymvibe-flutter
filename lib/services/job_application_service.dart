@@ -214,15 +214,18 @@ class JobApplicationService {
       'reviewedBy': changedBy,
     };
 
-    if (rejectionReason != null)
+    if (rejectionReason != null) {
       updateData['rejectionReason'] = rejectionReason;
-    if (applicantMessage != null)
+    }
+    if (applicantMessage != null) {
       updateData['applicantMessage'] = applicantMessage;
+    }
     if (interviewDate != null) {
       updateData['interviewDate'] = Timestamp.fromDate(interviewDate);
     }
-    if (interviewLocation != null)
+    if (interviewLocation != null) {
       updateData['interviewLocation'] = interviewLocation;
+    }
     if (interviewInstructions != null) {
       updateData['interviewInstructions'] = interviewInstructions;
     }

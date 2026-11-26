@@ -443,8 +443,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   // ─── User Pending Section ───────────────────────────────────────────────────
   Widget _buildUserPendingSection(LeaderboardProvider provider) {
     final auth = context.read<AuthProvider>();
-    if (!auth.isAuthenticated || auth.currentUser == null)
+    if (!auth.isAuthenticated || auth.currentUser == null) {
       return const SizedBox.shrink();
+    }
 
     final userRecords = provider.getUserRecords(auth.currentUser!.id);
     final pending =
