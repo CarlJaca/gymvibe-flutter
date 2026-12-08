@@ -21,6 +21,8 @@ class BookingsProvider extends ChangeNotifier {
       List.unmodifiable(_upcomingBookings);
   List<BookingModel> get completedBookings =>
       List.unmodifiable(_completedBookings);
+  List<BookingModel> get toRateBookings =>
+      List.unmodifiable(_completedBookings.where((b) => b.isConsumed).toList());
   List<BookingModel> get cancelledBookings =>
       List.unmodifiable(_cancelledBookings);
   String? get currentUserId => _currentUserId;

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_constants.dart';
 import '../../providers/promotions_provider.dart';
-import '../../widgets/promo_code_modal.dart';
 import 'promotion_detail_screen.dart';
 import 'my_claimed_promotions_screen.dart';
 
@@ -301,34 +300,19 @@ class _PromotionsScreenState extends State<PromotionsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Have a promo code?',
+                      const Text('Promotions apply automatically',
                           style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 16)),
                       const SizedBox(height: 4),
-                      const Text('Enter your code to unlock exclusive deals!',
+                      const Text('Eligible discounts are applied to your booking automatically — no code needed.',
                           style: TextStyle(
                               color: AppColors.textSecondary, fontSize: 12)),
                       const SizedBox(height: 12),
-                      SizedBox(
-                        height: 36,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            PromoCodeModal.show(context);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.accentPurple,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.circular(AppRadius.sm)),
-                          ),
-                          child: const Text('Redeem Code >',
-                              style: TextStyle(fontWeight: FontWeight.bold)),
-                        ),
-                      ),
+                      const Text('No promo code required.',
+                          style: TextStyle(
+                              color: AppColors.textSecondary, fontSize: 12)),
                     ],
                   ),
                 ),

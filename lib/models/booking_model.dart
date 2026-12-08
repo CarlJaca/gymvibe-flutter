@@ -1,20 +1,63 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+/// Canonical booking lifecycle statuses.
+class BookingStatus {
+  static const pending = 'Pending';
+  static const accepted = 'Accepted';
+  static const rejected = 'Rejected';
+  static const cancelled = 'Cancelled';
+  static const confirmed = 'Confirmed';
+  static const inProgress = 'In Progress';
+  static const completed = 'Completed';
+
+  static const all = <String>{
+    pending,
+    accepted,
+    rejected,
+    cancelled,
+    confirmed,
+    inProgress,
+    completed,
+  };
+
+  static bool canTransition(String from, String to) {
+    if (from == to) return true;
+    switch (from) {
+      case pending:
+        return to == accepted || to == rejected || to == cancelled;
+      case accepted:
+        return to == confirmed || to == cancelled || to == rejected;
+      case confirmed:
+        return to == inProgress || to == cancelled || to == completed;
+      case inProgress:
+        return to == completed || to == cancelled;
+      case rejected:
+      case cancelled:
+      case completed:
+        return false;
+      default:
+        return false;
+    }
+  }
+}
+
 class BookingModel {
   final String id;
   final String userId;
   final String gymId;
   final String gymName;
   final String gymImageUrl;
-  final String bookingDate; // yyyy-MM-dd
-  final String timeSlotStart; // e.g. "06:00"
-  final String timeSlotEnd; // e.g. "07:00"
-  final String status; // Confirmed, Cancelled, Completed
+  final String bookingDate;
+  final String timeSlotStart;
+  final String timeSlotEnd;
+  final String status;
   final String price;
   final String refNo;
   final DateTime? createdAt;
   final String paymentProofUrl;
-  final String paymentStatus; // Pending, Verified, Rejected
+  final String paymentStatus;
+  final bool isConsumed;
+  final DateTime? consumedAt;
 
   const BookingModel({
     required this.id,
@@ -31,9 +74,10 @@ class BookingModel {
     this.createdAt,
     this.paymentProofUrl = '',
     this.paymentStatus = 'Pending',
+    this.isConsumed = false,
+    this.consumedAt,
   });
 
-  /// Display-friendly time slot string, e.g. "6:00 AM – 7:00 AM"
   String get timeSlotDisplay {
     return '${_formatTime(timeSlotStart)} – ${_formatTime(timeSlotEnd)}';
   }
@@ -49,10 +93,8 @@ class BookingModel {
     return '$hour:$min $period';
   }
 
-  /// Generate a reference number from date and a counter
   static String generateRefNo(String bookingDate, int counter) {
-    final datePart =
-        bookingDate.replaceAll('-', '').substring(2); // e.g. 250625
+    final datePart = bookingDate.replaceAll('-', '').substring(2);
     return 'GVB-$datePart-${counter.toString().padLeft(4, '0')}';
   }
 
@@ -71,6 +113,8 @@ class BookingModel {
     DateTime? createdAt,
     String? paymentProofUrl,
     String? paymentStatus,
+    bool? isConsumed,
+    DateTime? consumedAt,
   }) {
     return BookingModel(
       id: id ?? this.id,
@@ -87,6 +131,8 @@ class BookingModel {
       createdAt: createdAt ?? this.createdAt,
       paymentProofUrl: paymentProofUrl ?? this.paymentProofUrl,
       paymentStatus: paymentStatus ?? this.paymentStatus,
+      isConsumed: isConsumed ?? this.isConsumed,
+      consumedAt: consumedAt ?? this.consumedAt,
     );
   }
 
@@ -105,6 +151,8 @@ class BookingModel {
       'createdAt': FieldValue.serverTimestamp(),
       'paymentProofUrl': paymentProofUrl,
       'paymentStatus': paymentStatus,
+      'isConsumed': isConsumed,
+      'consumedAt': consumedAt != null ? Timestamp.fromDate(consumedAt!) : null,
     };
   }
 
@@ -128,6 +176,12 @@ class BookingModel {
           : null,
       paymentProofUrl: json['paymentProofUrl'] ?? '',
       paymentStatus: json['paymentStatus'] ?? 'Pending',
+      isConsumed: json['isConsumed'] == true,
+      consumedAt: json['consumedAt'] != null
+          ? (json['consumedAt'] is Timestamp
+              ? (json['consumedAt'] as Timestamp).toDate()
+              : DateTime.tryParse(json['consumedAt'].toString()))
+          : null,
     );
   }
 }

@@ -7,6 +7,7 @@ class GymMatchResult {
   final int matchPercentage;
   final List<String> matchedAttributes;
   final List<String> unmatchedAttributes;
+  final Map<String, double> categoryScores;
 
   const GymMatchResult({
     required this.gym,
@@ -14,6 +15,7 @@ class GymMatchResult {
     required this.matchPercentage,
     required this.matchedAttributes,
     required this.unmatchedAttributes,
+    this.categoryScores = const {},
   });
 }
 
@@ -32,10 +34,9 @@ class RecommendationService {
   /// Returns 0.0 if both sets are empty.
   static double jaccardSimilarity(Set<String> a, Set<String> b) {
     if (a.isEmpty && b.isEmpty) return 0.0;
-
-    final intersection = a.intersection(b).length;
     final union = a.union(b).length;
-
+    if (union == 0) return 0.0;
+    final intersection = a.intersection(b).length;
     return intersection / union;
   }
 
@@ -73,6 +74,18 @@ class RecommendationService {
         gym.description.toLowerCase().contains('coach');
     if (hasTrainer) {
       attrs.add('trainer:available');
+    } else {
+      attrs.add('trainer:unavailable');
+    }
+
+    // Preferred schedule (scheduleType)
+    for (final s in gym.scheduleType) {
+      attrs.add('schedule:${s.toLowerCase().trim()}');
+    }
+
+    // Membership types
+    for (final m in gym.membershipTypes) {
+      attrs.add('membership:${m.toLowerCase().trim()}');
     }
 
     // Distance bracket
@@ -208,12 +221,35 @@ class RecommendationService {
         }
       }
 
+      // Per-category Jaccard scores
+      final categoryScores = <String, double>{};
+      for (final prefix in const [
+        'goal',
+        'facility',
+        'budget',
+        'schedule',
+        'membership',
+        'trainer',
+        'distance',
+        'gymtype',
+      ]) {
+        final prefSubset = adjustedPrefs
+            .where((p) => p.startsWith('$prefix:'))
+            .toSet();
+        final gymSubset = adjustedGymAttrs
+            .where((p) => p.startsWith('$prefix:'))
+            .toSet();
+        if (prefSubset.isEmpty && gymSubset.isEmpty) continue;
+        categoryScores[prefix] = jaccardSimilarity(prefSubset, gymSubset);
+      }
+
       return GymMatchResult(
         gym: gym,
         jaccardScore: score,
         matchPercentage: (score * 100).round(),
         matchedAttributes: matched,
         unmatchedAttributes: unmatched,
+        categoryScores: categoryScores,
       );
     }).toList();
 

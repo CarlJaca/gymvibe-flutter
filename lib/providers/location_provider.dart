@@ -93,6 +93,8 @@ class LocationProvider extends ChangeNotifier {
   double? calculateDistanceNullable(double? gymLatitude, double? gymLongitude) {
     if (_currentLocation == null) return null;
     if (gymLatitude == null || gymLongitude == null) return null;
+    // Treat (0,0) as missing/invalid coordinates
+    if (gymLatitude == 0.0 && gymLongitude == 0.0) return null;
 
     final double meters = _distanceCalc.as(
       LengthUnit.Meter,

@@ -511,6 +511,7 @@ class ReviewModel {
   final double rating;
   final String comment;
   final String date;
+  final String? bookingId;
 
   const ReviewModel({
     required this.id,
@@ -519,6 +520,7 @@ class ReviewModel {
     required this.rating,
     required this.comment,
     required this.date,
+    this.bookingId,
   });
 
   Map<String, dynamic> toJson() {
@@ -529,6 +531,7 @@ class ReviewModel {
       'rating': rating,
       'comment': comment,
       'date': date,
+      'bookingId': bookingId,
     };
   }
 
@@ -540,6 +543,7 @@ class ReviewModel {
       rating: (json['rating'] ?? 0.0).toDouble(),
       comment: json['comment'] ?? '',
       date: json['date'] ?? '',
+      bookingId: json['bookingId'],
     );
   }
 }

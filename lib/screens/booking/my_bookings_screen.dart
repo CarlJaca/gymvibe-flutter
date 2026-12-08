@@ -18,7 +18,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
@@ -99,6 +99,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
               unselectedLabelColor: AppColors.textSecondary,
               tabs: const [
                 Tab(text: 'Upcoming'),
+                Tab(text: 'To Rate'),
                 Tab(text: 'Completed'),
                 Tab(text: 'Cancelled'),
               ],
@@ -113,6 +114,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
                     children: [
                       _buildBookingsList(
                           provider.upcomingBookings, BookingTab.upcoming),
+                      _buildBookingsList(
+                          provider.toRateBookings, BookingTab.toRate),
                       _buildBookingsList(
                           provider.completedBookings, BookingTab.completed),
                       _buildBookingsList(
@@ -134,22 +137,26 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              tab == BookingTab.upcoming
-                  ? Icons.event_available_rounded
-                  : tab == BookingTab.completed
-                      ? Icons.check_circle_outline_rounded
-                      : Icons.cancel_outlined,
+              Icon(
+                tab == BookingTab.upcoming
+                    ? Icons.event_available_rounded
+                    : tab == BookingTab.toRate
+                        ? Icons.rate_review_rounded
+                        : tab == BookingTab.completed
+                            ? Icons.check_circle_outline_rounded
+                            : Icons.cancel_outlined,
               size: 48,
               color: AppColors.textMuted,
             ),
             const SizedBox(height: 12),
-            Text(
-              tab == BookingTab.upcoming
-                  ? 'No upcoming bookings.'
-                  : tab == BookingTab.completed
-                      ? 'No completed bookings.'
-                      : 'No cancelled bookings.',
+              Text(
+                tab == BookingTab.upcoming
+                    ? 'No upcoming bookings.'
+                    : tab == BookingTab.toRate
+                        ? 'No bookings to rate.'
+                        : tab == BookingTab.completed
+                            ? 'No completed bookings.'
+                            : 'No cancelled bookings.',
               style: const TextStyle(color: AppColors.textSecondary),
             ),
           ],
@@ -187,9 +194,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
   Widget _buildBookingCard(BookingModel booking, BookingTab tab) {
     final statusColor = tab == BookingTab.upcoming
         ? AppColors.primary
-        : tab == BookingTab.completed
-            ? AppColors.textSecondary
-            : AppColors.error;
+        : tab == BookingTab.toRate
+            ? AppColors.primary
+            : tab == BookingTab.completed
+                ? AppColors.textSecondary
+                : AppColors.error;
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppPadding.md),
@@ -421,4 +430,4 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
   }
 }
 
-enum BookingTab { upcoming, completed, cancelled }
+enum BookingTab { upcoming, toRate, completed, cancelled }
